@@ -6,6 +6,30 @@
   <title>MAN.Distilling — Admin</title>
   <link rel="stylesheet" href="/admin/custom.css" />
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    // Fix for 431 "Request Header Fields Too Large" from Netlify's Git Gateway.
+    // Git Gateway authenticates via the Authorization header, not cookies, so
+    // stripping the (often bloated) cookie and referer headers on calls to
+    // /.netlify/git/ is safe and does not affect login or saving.
+    (function () {
+      const originalFetch = window.fetch;
+      window.fetch = function (input, init) {
+        const url = typeof input === "string" ? input : (input && input.url) || "";
+        if (url.indexOf("/.netlify/git/") !== -1) {
+          init = init || {};
+          const headers = new Headers(init.headers || (input && input.headers) || {});
+          headers.delete("cookie");
+          headers.delete("referer");
+          if (init.method && init.method.toUpperCase() === "GET") {
+            headers.delete("content-type");
+          }
+          init.headers = headers;
+          init.credentials = "omit";
+        }
+        return originalFetch.call(this, input, init);
+      };
+    })();
+  </script>
 </head>
 <body>
   <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
