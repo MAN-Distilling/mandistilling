@@ -8,4 +8,6 @@ images:
   - focus: center
     image: /images/entries/setusryjsdtyjdf.jpg
 ---
-So this is it.
+So this is it. 
+You have arrived here just now and it has taken me many years to get here. From basic code html c++ to Dreamweaver to simple splash pages to now incantations to the bot behind the curtain of the computer screen and out comes this website. Mind you the bot was not as responsive as first perceived. Much goading and prodding and constantly keeping the bot on task on focus on point as i thrusted my words into the open casum of its ram. we ate the cookies together faster then ever here this digital imprint exists.    
+
